@@ -1,0 +1,46 @@
+@model JobPortalSystem.Models.Job
+
+<h2 class="mb-4 text-primary">Edit Job</h2>
+
+<div class="card shadow p-4 w-50">
+
+    <form method="post">
+
+        <input type="hidden" name="Id" value="@Model.Id" />
+
+        <div class="mb-3">
+            <label class="form-label">Job Title</label>
+            <input class="form-control" name="Title" value="@Model.Title" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Company</label>
+            <input class="form-control" name="Company" value="@Model.Company" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Location</label>
+            <input class="form-control" name="Location" value="@Model.Location" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Salary</label>
+            <input class="form-control" name="Salary" value="@Model.Salary" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" name="Description" rows="4">@Model.Description</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">
+            Update Job
+        </button>
+
+        <a href="/Job/Index" class="btn btn-secondary w-100 mt-2">
+            Cancel
+        </a>
+
+    </form>
+
+</div>

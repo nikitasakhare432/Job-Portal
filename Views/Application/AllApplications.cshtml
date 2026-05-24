@@ -1,0 +1,29 @@
+@model List<JobPortalSystem.Models.Application>
+
+<h2>All Applications</h2>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Application Id</th>
+        <th>User Id</th>
+        <th>Job Id</th>
+        <th>Resume</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Id</td>
+            <td>@item.UserId</td>
+            <td>@item.JobId</td>
+
+            <td>
+                <a target="_blank" href="/resumes/@item.ResumePath">
+                    View Resume
+                </a>
+            </td>
+        </tr>
+    }
+
+</table>

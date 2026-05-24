@@ -1,0 +1,66 @@
+@model List<JobPortalSystem.Models.Job>
+
+<h2 class="mb-3">Job Listings</h2>
+
+@if (Context.Session.GetString("Role") == "Admin")
+{
+    <a class="btn btn-primary mb-3" href="/Job/Create">
+        + Add Job
+    </a>
+}
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Title</th>
+            <th>Company</th>
+            <th>Location</th>
+            <th>Salary</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var job in Model)
+        {
+            <tr>
+                <td>@job.Title</td>
+                <td>@job.Company</td>
+                <td>@job.Location</td>
+                <td>@job.Salary</td>
+
+                <td>
+
+                    @{
+                        var appliedJobs = ViewBag.AppliedJobs as List<int> ?? new List<int>();
+                    }
+
+                    @if (appliedJobs.Contains(job.Id))
+                    {
+                        <button class="btn btn-secondary btn-sm" disabled>
+                            Applied
+                        </button>
+                    }
+                    else
+                    {
+                        <a class="btn btn-success btn-sm" href="/Application/Apply/@job.Id">
+                            Apply
+                        </a>
+                    }
+
+                    @if (Context.Session.GetString("Role") == "Admin")
+                    {
+                        <a class="btn btn-warning btn-sm" href="/Job/Edit/@job.Id">
+                            Edit
+                        </a>
+
+                        <a class="btn btn-danger btn-sm" href="/Job/Delete/@job.Id">
+                            Delete
+                        </a>
+                    }
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

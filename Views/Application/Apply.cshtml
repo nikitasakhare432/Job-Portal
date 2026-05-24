@@ -1,0 +1,16 @@
+<h2>Apply for Job</h2>
+
+<form method="post" enctype="multipart/form-data">
+
+    <input type="hidden" name="jobId" value="@ViewBag.JobId" />
+
+    <div class="mb-3">
+        <label>Upload Resume</label>
+        <input type="file" name="resume" class="form-control" />
+    </div>
+
+    <button class="btn btn-primary">
+        Apply
+    </button>
+
+</form>

@@ -1,0 +1,20 @@
+@model List<JobPortalSystem.Models.Application>
+
+<h2>My Applications</h2>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Application Id</th>
+        <th>Resume</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Id</td>
+            <td>@item.ResumePath</td>
+        </tr>
+    }
+
+</table>
